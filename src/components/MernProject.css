@@ -1,0 +1,249 @@
+/* ═══════════════════════════════════════════
+   MERN PROJECT — Notebook / Sticky-Note Register
+   ═══════════════════════════════════════════ */
+
+.mern {
+  position: relative;
+  background: #F5F0E4;
+}
+
+.mern__label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  margin-bottom: var(--space-2xl);
+  letter-spacing: 0.01em;
+}
+
+.mern__card-wrapper {
+  max-width: 840px;
+  margin-inline: auto;
+  padding: var(--space-xl) var(--space-lg);
+  position: relative;
+}
+
+.mern__card {
+  background: #FFFDF7;
+  border: 1px solid rgba(181, 175, 164, 0.3);
+  border-radius: 16px;
+  padding: var(--space-2xl) var(--space-2xl) var(--space-xl);
+  transform: rotate(-1.5deg);
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.04);
+  transition:
+    transform var(--duration-hover) var(--ease-hover),
+    box-shadow var(--duration-hover) var(--ease-hover);
+  position: relative;
+}
+
+.mern__card:hover {
+  transform: rotate(0deg);
+  box-shadow:
+    0 12px 32px rgba(28, 26, 23, 0.07),
+    2px 3px 0 rgba(0, 0, 0, 0.04);
+}
+
+.mern__card-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.mern__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.mern__annotation {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  opacity: 0.8;
+}
+
+.mern__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.mern__description {
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+/* Pill-shaped mustard-filled tags */
+.mern__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.mern__stack-tag {
+  font-family: var(--font-serif);
+  font-size: 0.6875rem;
+  color: #FFFDF7;
+  background: var(--mustard);
+  border: none;
+  border-radius: 100px;
+  padding: 4px 12px;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+}
+
+/* Links — warmer style */
+.mern__links {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.mern__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.8125rem;
+  color: var(--mustard);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  padding-bottom: 1px;
+  border-bottom: 1px solid rgba(217, 160, 44, 0.3);
+  transition:
+    color var(--duration-hover) var(--ease-hover),
+    border-color var(--duration-hover) var(--ease-hover);
+}
+
+.mern__link:hover {
+  color: var(--mustard-deep);
+  border-color: var(--mustard-deep);
+}
+
+.mern__link svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Screenshot area */
+.mern__visual {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.mern__screenshot {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #F5F0E4;
+  border: 1px solid rgba(181, 175, 164, 0.3);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mern__screenshot-label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.75rem;
+  color: var(--schema-line);
+  letter-spacing: 0.02em;
+}
+
+.mern__screenshot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.mern__visual-annotation {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  opacity: 0.7;
+  text-align: right;
+  padding-right: var(--space-sm);
+}
+
+/* ═══════════════════════════════════════════
+   STICKY NOTE — "Built with Hari"
+   ═══════════════════════════════════════════ */
+
+.mern__sticky {
+  position: absolute;
+  bottom: -20px;
+  right: 40px;
+  background: #FDF0CE;
+  border: none;
+  border-radius: 3px;
+  padding: 12px 18px;
+  transform: rotate(2.5deg);
+  box-shadow:
+    1px 2px 4px rgba(28, 26, 23, 0.1),
+    0 1px 2px rgba(28, 26, 23, 0.06);
+  z-index: 2;
+  transition: transform var(--duration-hover) var(--ease-hover);
+}
+
+.mern__sticky:hover {
+  transform: rotate(0.5deg) scale(1.04);
+}
+
+.mern__sticky-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .mern__card-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .mern__card {
+    padding: var(--space-xl);
+  }
+
+  .mern__sticky {
+    right: 20px;
+    bottom: -16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mern__card {
+    padding: var(--space-lg);
+    transform: rotate(-0.75deg);
+    border-radius: 12px;
+  }
+
+  .mern__card:hover {
+    transform: rotate(0deg);
+  }
+
+  .mern__title {
+    font-size: 1.5rem;
+  }
+
+  .mern__sticky {
+    right: 12px;
+    bottom: -14px;
+    padding: 8px 14px;
+    font-size: 0.75rem;
+  }
+}

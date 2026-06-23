@@ -1,0 +1,108 @@
+/* ═══════════════════════════════════════════
+   NAVBAR
+   ═══════════════════════════════════════════ */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  background: rgba(28, 26, 23, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--mustard);
+  transition: box-shadow var(--duration-hover) var(--ease-hover);
+}
+
+.navbar.scrolled {
+  box-shadow: 0 1px 8px rgba(28, 26, 23, 0.06);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+}
+
+.navbar__logo {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--paper);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  transition: color var(--duration-hover) var(--ease-hover);
+}
+
+.navbar__logo .accent {
+  color: var(--mustard);
+}
+
+.navbar__logo:hover {
+  color: #9A958A;
+}
+
+.navbar__links {
+  display: flex;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.navbar__sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+  opacity: 0.5;
+  margin-inline: calc(var(--space-lg) / -2);
+}
+
+.navbar__link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #9A958A;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  position: relative;
+  padding-bottom: 2px;
+  transition: color var(--duration-hover) var(--ease-hover);
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--mustard);
+  transition: width var(--duration-hover) var(--ease-hover);
+}
+
+.navbar__link:hover,
+.navbar__link.active {
+  color: var(--paper);
+}
+
+.navbar__link:hover::after,
+.navbar__link.active::after {
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .navbar__links {
+    gap: var(--space-md);
+  }
+
+  .navbar__link {
+    font-size: 0.8125rem;
+  }
+}

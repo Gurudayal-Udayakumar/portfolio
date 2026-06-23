@@ -1,0 +1,129 @@
+/* ═══════════════════════════════════════════
+   SHOPIFY CARD — Terminal Register
+   ═══════════════════════════════════════════ */
+
+.shopify-card {
+  background: #E2DFD6;
+  border: 1px solid var(--schema-line);
+  border-radius: 0;
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  font-family: var(--font-mono);
+  transition:
+    transform var(--duration-hover) var(--ease-hover),
+    box-shadow var(--duration-hover) var(--ease-hover);
+}
+
+.shopify-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 8px 24px rgba(28, 26, 23, 0.08),
+    0 2px 8px rgba(28, 26, 23, 0.04);
+}
+
+/* Bracket index: [01] fabricstore */
+.shopify-card__index {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+.shopify-card__index .bracket {
+  color: var(--mustard);
+}
+
+.shopify-card__schema {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--schema-line);
+  letter-spacing: 0.01em;
+  transition: color var(--duration-hover) var(--ease-hover);
+}
+
+.shopify-card:hover .shopify-card__schema {
+  color: var(--ink-soft);
+}
+
+.shopify-card__screenshot {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: rgba(28, 26, 23, 0.04);
+  border: 1px solid var(--schema-line);
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.shopify-card__screenshot-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--schema-line);
+  letter-spacing: 0.02em;
+}
+
+.shopify-card__screenshot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shopify-card__name {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.shopify-card__summary {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  flex: 1;
+}
+
+/* CLI-style --view link */
+.shopify-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--mustard);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  margin-top: auto;
+  padding: 6px 12px;
+  border: 1px solid var(--mustard);
+  border-radius: 0;
+  background: transparent;
+  transition:
+    color var(--duration-hover) var(--ease-hover),
+    border-color var(--duration-hover) var(--ease-hover),
+    background var(--duration-hover) var(--ease-hover);
+}
+
+.shopify-card__link:hover {
+  color: var(--mustard-deep);
+  border-color: var(--mustard-deep);
+  background: rgba(217, 160, 44, 0.06);
+}
+
+.shopify-card__link svg {
+  width: 11px;
+  height: 11px;
+}
+
+@media (max-width: 480px) {
+  .shopify-card {
+    padding: var(--space-lg);
+  }
+}

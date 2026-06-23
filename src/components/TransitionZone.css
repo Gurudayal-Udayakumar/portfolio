@@ -1,0 +1,68 @@
+/* ═══════════════════════════════════════════
+   TRANSITION ZONE — Stitch Seam
+   ═══════════════════════════════════════════ */
+
+.transition-zone {
+  position: relative;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.transition-zone__inner {
+  position: relative;
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.transition-zone__stitch {
+  position: absolute;
+  left: var(--space-lg);
+  right: var(--space-lg);
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background-image: linear-gradient(to right, var(--ink) 50%, transparent 50%);
+  background-size: 16px 2px;
+  background-repeat: repeat-x;
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  transition: clip-path 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.transition-zone.revealed .transition-zone__stitch {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.transition-zone__label {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--card);
+  background: var(--ink);
+  padding: 6px 14px;
+  border-radius: 100px;
+  letter-spacing: 0.02em;
+  z-index: 1;
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.8s,
+    transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.8s;
+}
+
+.transition-zone.revealed .transition-zone__label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (max-width: 480px) {
+  .transition-zone {
+    height: 100px;
+  }
+}
