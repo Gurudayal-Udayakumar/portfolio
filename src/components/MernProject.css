@@ -16,11 +16,13 @@
   letter-spacing: 0.01em;
 }
 
-.mern__card-wrapper {
-  max-width: 840px;
+.mern__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  max-width: var(--max-width);
   margin-inline: auto;
-  padding: var(--space-xl) var(--space-lg);
-  position: relative;
+  align-items: start; /* Prevents cards from stretching equally if one is expanded */
 }
 
 .mern__card {
@@ -28,12 +30,21 @@
   border: 1px solid rgba(181, 175, 164, 0.3);
   border-radius: 16px;
   padding: var(--space-2xl) var(--space-2xl) var(--space-xl);
-  transform: rotate(-1.5deg);
   box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.04);
   transition:
     transform var(--duration-hover) var(--ease-hover),
     box-shadow var(--duration-hover) var(--ease-hover);
   position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.mern__card--left {
+  transform: rotate(-1.5deg);
+}
+
+.mern__card--right {
+  transform: rotate(1.5deg);
 }
 
 .mern__card:hover {
@@ -43,14 +54,7 @@
     2px 3px 0 rgba(0, 0, 0, 0.04);
 }
 
-.mern__card-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-xl);
-  align-items: start;
-}
-
-.mern__content {
+.mern__card-content {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
@@ -66,21 +70,13 @@
 
 .mern__title {
   font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
   font-weight: 400;
   color: var(--ink);
   letter-spacing: -0.01em;
   line-height: 1.15;
 }
 
-.mern__description {
-  font-family: var(--font-serif);
-  font-size: 0.9375rem;
-  line-height: 1.75;
-  color: var(--ink-soft);
-}
-
-/* Pill-shaped mustard-filled tags */
 .mern__stack {
   display: flex;
   flex-wrap: wrap;
@@ -100,11 +96,83 @@
   font-weight: 400;
 }
 
-/* Links — warmer style */
+.mern__collapsed-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.mern__short-summary {
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* Expand / Collapse Affordances */
+.mern__expand-btn,
+.mern__collapse-btn {
+  font-family: var(--font-serif);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--mustard);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  align-self: flex-start;
+  transition: color var(--duration-hover) var(--ease-hover);
+}
+
+.mern__expand-btn:hover,
+.mern__collapse-btn:hover {
+  color: var(--mustard-deep);
+  text-decoration: underline;
+}
+
+.mern__collapse-btn {
+  margin-top: var(--space-md);
+}
+
+/* Smooth Height Transition Trick using CSS Grid */
+.mern__collapsible {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.mern__collapsible.expanded {
+  grid-template-rows: 1fr;
+}
+
+.mern__collapsible-inner {
+  overflow: hidden;
+  min-height: 0; /* Crucial for grid 0fr collapse to work */
+  display: flex;
+  flex-direction: column;
+}
+
+.mern__full-desc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.mern__description {
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
 .mern__links {
   display: flex;
   gap: var(--space-md);
   margin-top: var(--space-sm);
+  margin-bottom: var(--space-md);
 }
 
 .mern__link {
@@ -134,11 +202,11 @@
   height: 12px;
 }
 
-/* Screenshot area */
 .mern__visual {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
 }
 
 .mern__screenshot {
@@ -147,25 +215,7 @@
   background: #F5F0E4;
   border: 1px solid rgba(181, 175, 164, 0.3);
   border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.mern__screenshot-label {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 0.75rem;
-  color: var(--schema-line);
-  letter-spacing: 0.02em;
-}
-
-.mern__screenshot img {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
-  border-radius: 12px;
 }
 
 .mern__visual-annotation {
@@ -179,7 +229,7 @@
 }
 
 /* ═══════════════════════════════════════════
-   STICKY NOTE — "Built with Hari"
+   STICKY NOTE — "finally."
    ═══════════════════════════════════════════ */
 
 .mern__sticky {
@@ -210,30 +260,26 @@
   white-space: nowrap;
 }
 
-@media (max-width: 768px) {
-  .mern__card-inner {
+@media (max-width: 900px) {
+  .mern__grid {
     grid-template-columns: 1fr;
+    gap: var(--space-2xl); /* More vertical space between stacked cards */
   }
 
   .mern__card {
     padding: var(--space-xl);
-  }
-
-  .mern__sticky {
-    right: 20px;
-    bottom: -16px;
   }
 }
 
 @media (max-width: 480px) {
   .mern__card {
     padding: var(--space-lg);
-    transform: rotate(-0.75deg);
     border-radius: 12px;
   }
 
-  .mern__card:hover {
-    transform: rotate(0deg);
+  .mern__card--left,
+  .mern__card--right {
+    transform: rotate(0deg); /* Straighten for cleaner mobile stacking */
   }
 
   .mern__title {
